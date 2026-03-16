@@ -1,0 +1,51 @@
+name = "ai-content-platform-api"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+# 环境变量
+[vars]
+ENVIRONMENT = "development"
+API_BASE_URL = "/api"
+
+# D1 数据库绑定
+[[d1_databases]]
+bindingbinding = "DB"
+database_name = "ai-content-platform"
+database_id = "your-database-id-here"
+
+# R2 对象存储绑定
+[[r2_buckets]]
+binding = "STORAGE"
+bucket_name = "ai-content-platform-files"
+
+# KV 缓存绑定
+[[kv_namespaces]]
+binding = "CACHE"
+id = "your-kv-id-here"
+
+# 任务队列
+[[queues.producers]]
+binding = "TASK_QUEUE"
+queue = "content-generation-tasks"
+
+[[queues.consumers]]
+queue = "content-generation-tasks"
+max_batch_size = 10
+max_wait_time_ms = 1000
+
+# 开发环境配置
+[dev]
+vars = { ENVIRONMENT = "development" }
+
+# 生产环境配置
+[production]
+vars = { ENVIRONMENT = "production" }
+
+# 路由规则
+[triggers]
+crons = []
+
+# 日志
+[observability]
+enabled = true
+head_sampling_rate = 1
